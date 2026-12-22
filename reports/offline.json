@@ -1,0 +1,28 @@
+{
+  "selected": "linear",
+  "bootstrap": {
+    "delta_h": -8.768237428641914,
+    "low_h": -9.089484808107217,
+    "high_h": -8.460271159256646,
+    "n_users": 1200,
+    "repeats": 2000
+  },
+  "checks": {
+    "mae": true,
+    "under": true,
+    "far_mae": true,
+    "coverage": true,
+    "width": true,
+    "compact_quality": true,
+    "parity": true
+  },
+  "radius_h": 5.067686900847409,
+  "radii_h": {
+    "median": 21.923313904650453,
+    "linear": 5.067686900847409,
+    "boosting": 5.189493582193329,
+    "compact": 5.067686900847409
+  },
+  "max_abs_h": 1.4210854715202004e-14,
+  "passed": true
+}

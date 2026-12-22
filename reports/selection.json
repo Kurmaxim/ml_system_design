@@ -1,0 +1,9 @@
+{
+  "selected": "linear",
+  "improvement_h": 0.05,
+  "valid_mae_h": {
+    "median": 10.951774886500964,
+    "linear": 2.417127080686835,
+    "boosting": 2.4738199330635418
+  }
+}

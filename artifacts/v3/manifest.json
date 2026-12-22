@@ -1,0 +1,14 @@
+{
+  "version": "v3",
+  "features": [
+    "distance_km",
+    "warehouse_load",
+    "rain"
+  ],
+  "schema": "delivery-1",
+  "radius_h": 5.042798384864923,
+  "data_id": "de6bade8b359124799b4a784403bae24f981d446a991af3f66d42cba5c33376f",
+  "code_id": "c4ef977676a89fc98b02c0fbb41b5df357b96409a2b9d945a9bc36c301e7e190",
+  "file": "pipeline.pkl",
+  "sha256": "5144a0dfb1f08ff270e3b975b0f30dc103fdeed76c89761e538bc92f99631140"
+}

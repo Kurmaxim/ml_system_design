@@ -1,0 +1,93 @@
+{
+  "seed": 2026,
+  "data": {
+    "start": "2026-01-01",
+    "period_days": {
+      "train": 36,
+      "valid": 17,
+      "calibration": 15,
+      "test": 17,
+      "replay": 45
+    },
+    "orders_per_day": 240,
+    "distance_km": [
+      0,
+      1000
+    ],
+    "warehouse_load": [
+      0,
+      1
+    ],
+    "rain_p": 0.25,
+    "noise_std_h": 3,
+    "late_p": 0.2,
+    "drift_day": 8,
+    "drift_power": 0.4,
+    "warehouses": 12,
+    "distance_distribution": "uniform",
+    "load_distribution": "uniform"
+  },
+  "maturity_hours": 169,
+  "slices": {
+    "far_km": 800,
+    "busy_load": 0.8
+  },
+  "training": {
+    "target_coverage": 0.9,
+    "bootstrap_repeats": 2000,
+    "improvement_h": 0.05,
+    "mae_max_h": 3,
+    "under_max_h": 1.5,
+    "far_mae_max_h": 3.3,
+    "min_coverage": 0.87,
+    "max_width_h": 12,
+    "hgb": {
+      "max_iter": 90,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.09,
+      "early_stopping": false
+    }
+  },
+  "service": {
+    "budget_ms": 100,
+    "error_limit": 0.01,
+    "timeout_ms": 20,
+    "rps": 20,
+    "warmup": 10,
+    "repeats": 3,
+    "requests": 50,
+    "threads": 1,
+    "parity_atol_h": 1e-8
+  },
+  "rollout": {
+    "share": 0.2,
+    "shadow_days": 1,
+    "min_candidates": 30,
+    "bad_windows": 2,
+    "pass_windows": 4,
+    "technical_days": [
+      3,
+      4
+    ],
+    "failure_every": 6,
+    "broken_day": 6,
+    "missing_count": 30,
+    "simulated_ms": {
+      "v1": 40,
+      "v2": 30,
+      "failure": 75,
+      "missing": 20
+    }
+  },
+  "monitor": {
+    "psi_limit": 0.15,
+    "confirm_days": 2,
+    "min_samples": 150,
+    "bins": 10,
+    "missing_limit": 0
+  },
+  "update": {
+    "train_end_day": 20,
+    "calibration_end_day": 32
+  }
+}

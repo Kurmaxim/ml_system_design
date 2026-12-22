@@ -1,0 +1,141 @@
+{
+  "data_id": "224b86700a2ca89351de00766dfa57796ed35c61a144bd97e00ce6e40bd47428",
+  "data_sha256": {
+    "data/generated/events.csv": "f15b853f41f54b34a96af070f4fd02c6368f2f04cdcd04d64ef2df0fc84bad89",
+    "data/generated/orders.csv": "a601c4f1751a84ac8e136d2b1e7d19a1cdc03a06ceabdfce6a17fcc02bcbb1ce"
+  },
+  "code_id": "c4ef977676a89fc98b02c0fbb41b5df357b96409a2b9d945a9bc36c301e7e190",
+  "code_sha256": {
+    "configs/config.json": "23feadf17b3216b3325d5b31e547fcbe473ed39a75583455afb763d01adc9c2d",
+    "data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/generate.py": "3a162bea39b5e967804ec1b434f344ff4b5d7d57eed5a4dbd4a5fa95a1ff87aa",
+    "pyproject.toml": "6dd11c04875382975f08202bf637675ec9dce746135515f036e02b2dcfdebb55",
+    "run.py": "9eed8000694d7b1455b740e07653d56ece270470810c8f365165fd201c234eba",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/benchmark.py": "ce4aa588ad44f8a10dbc9a0182732941ae0e9c13c10fb7dca4f4bc3f5b68f9fa",
+    "src/bundle.py": "70ddeac3b2f1068e0c24d7a94b63ebb685471e0e091d96e442a749e66f7ce3ce",
+    "src/evaluate.py": "02fea6ae0f2f9bbfe35764289d9171e8bfb73469881fb818e22e58d1dcd7fe57",
+    "src/features.py": "066ec70492939f261a48625f0b13a0faa38ae9197c1c9499df8653667a7b8a0e",
+    "src/monitor.py": "7057f525dbbdabd224c8b4200e8b72373ebdcb65a45039cb7124c6c6d5f0a483",
+    "src/replay.py": "2250ead93ccb93aca2db483c99925eb57fa797270eaeaec2fce16ec61214dec8",
+    "src/report.py": "45e3a978f8356c666f62ce0e3e2a65fcd49b1b3bccf7dc43b9f4a4b0f69f3518",
+    "src/retrain.py": "628d8e9e717b97e3bd715e16ef060b73ab3b94e785d461daf499b4c1b19c5de9",
+    "src/samples.py": "1d7478d5248c931936b5248771f2c470423afe95c73f1138ca48dcab0afe989d",
+    "src/service.py": "3d91b9daecdf2f65b613887d729ace6aff6ecb2f5d23d4b8c9396da2959edecc",
+    "src/train.py": "7044157da437bd602ed3c5d4ae6c116ce6cf02b84cc95a70b69f8692dab732ff",
+    "uv.lock": "a19f0d31c700adb7d01187652ee51cd84a5df73d35ab0faaa55c017f11e9ee6b"
+  },
+  "config": {
+    "seed": 2026,
+    "data": {
+      "start": "2026-01-01",
+      "period_days": {
+        "train": 36,
+        "valid": 17,
+        "calibration": 15,
+        "test": 17,
+        "replay": 45
+      },
+      "orders_per_day": 240,
+      "distance_km": [
+        0,
+        1000
+      ],
+      "warehouse_load": [
+        0,
+        1
+      ],
+      "rain_p": 0.25,
+      "noise_std_h": 3,
+      "late_p": 0.2,
+      "drift_day": 8,
+      "drift_power": 0.4,
+      "warehouses": 12,
+      "distance_distribution": "uniform",
+      "load_distribution": "uniform"
+    },
+    "maturity_hours": 169,
+    "slices": {
+      "far_km": 800,
+      "busy_load": 0.8
+    },
+    "training": {
+      "target_coverage": 0.9,
+      "bootstrap_repeats": 2000,
+      "improvement_h": 0.05,
+      "mae_max_h": 3,
+      "under_max_h": 1.5,
+      "far_mae_max_h": 3.3,
+      "min_coverage": 0.87,
+      "max_width_h": 12,
+      "hgb": {
+        "max_iter": 90,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.09,
+        "early_stopping": false
+      }
+    },
+    "service": {
+      "budget_ms": 100,
+      "error_limit": 0.01,
+      "timeout_ms": 20,
+      "rps": 20,
+      "warmup": 10,
+      "repeats": 3,
+      "requests": 50,
+      "threads": 1,
+      "parity_atol_h": 1e-08
+    },
+    "rollout": {
+      "share": 0.2,
+      "shadow_days": 1,
+      "min_candidates": 30,
+      "bad_windows": 2,
+      "pass_windows": 4,
+      "technical_days": [
+        3,
+        4
+      ],
+      "failure_every": 6,
+      "broken_day": 6,
+      "missing_count": 30,
+      "simulated_ms": {
+        "v1": 40,
+        "v2": 30,
+        "failure": 75,
+        "missing": 20
+      }
+    },
+    "monitor": {
+      "psi_limit": 0.15,
+      "confirm_days": 2,
+      "min_samples": 150,
+      "bins": 10,
+      "missing_limit": 0
+    },
+    "update": {
+      "train_end_day": 20,
+      "calibration_end_day": 32
+    }
+  },
+  "machine": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel(R) Core(TM) i5-4440 CPU @ 3.10GHz",
+    "logical_cpus": 4,
+    "ram_gib": 15.93,
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "threadpoolctl": "3.7.0",
+      "fastapi": "0.162.0",
+      "pydantic": "2.14.1",
+      "uvicorn": "0.58.0",
+      "httpx": "0.28.1",
+      "psutil": "7.1.3",
+      "pytest": "9.1.1"
+    }
+  }
+}

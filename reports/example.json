@@ -1,0 +1,8 @@
+{
+  "order_id": "test-o000000",
+  "user_id": "test-u000000",
+  "warehouse_id": "w05",
+  "weather": "dry",
+  "distance_km": 27.07923244050847,
+  "predicted_at": "2026-03-10T00:03:00+00:00"
+}
